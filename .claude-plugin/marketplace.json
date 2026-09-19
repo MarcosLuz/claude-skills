@@ -7,7 +7,7 @@
     {
       "name": "estudio",
       "source": "./plugins/estudio",
-      "description": "Skills de producao de imagem e video para os anuncios e produtos do Marcos Luz.",
+      "description": "Skills de producao de imagem e video para pecas geradas por IA.",
       "version": "1.0.0",
       "author": {
         "name": "Marcos Luz"

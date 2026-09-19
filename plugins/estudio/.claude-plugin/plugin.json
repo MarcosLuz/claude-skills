@@ -1,6 +1,6 @@
 {
   "name": "estudio",
-  "description": "Skills de producao de imagem e video para os anuncios e produtos do Marcos Luz. Inclui /estudio:realismo, que tira o aspecto de plastico de material gerado por IA.",
+  "description": "Skills de producao de imagem e video para pecas geradas por IA. Inclui /estudio:realismo, que tira o aspecto de plastico de material gerado por IA.",
   "version": "1.0.0",
   "author": {
     "name": "Marcos Luz"

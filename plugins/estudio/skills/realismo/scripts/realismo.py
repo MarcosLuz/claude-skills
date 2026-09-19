@@ -21,8 +21,8 @@ from pathlib import Path
 IMAGENS = {".jpg", ".jpeg", ".png", ".webp"}
 VIDEOS = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 
-# Cadeias validadas em 19/09/2026 sobre material real da fabrica de anuncios.
-# A vinheta fica (decisao do Marcos). O padrao e "medio".
+# Cadeias validadas em 19/09/2026 sobre material real.
+# A vinheta fica ligada. O padrao e "medio".
 FILTROS_IMAGEM = {
     "suave": ("unsharp=11:11:0.35:11:11:0.0,cas=strength=0.20,"
               "eq=contrast=1.02:saturation=0.97,"

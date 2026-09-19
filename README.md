@@ -1,7 +1,7 @@
-# Skills do Claude Code (equipe Marcos Luz)
+# Skills do Claude Code
 
 Marketplace de plugins para o Claude Code. Hoje tem um plugin, o **estudio**,
-com as skills de produção de imagem e vídeo dos anúncios.
+com skills de produção de imagem e vídeo para peças geradas por IA.
 
 ## Instalação (faz uma vez só)
 
@@ -65,8 +65,8 @@ processar o lote. Depois de aprovado, rode sem a flag.
 **Nível padrão: `medio`.** Use `--nivel suave` em foto de produto e em qualquer
 peça que vá receber texto por cima, porque o grão atrapalha a leitura.
 
-**Na fábrica de anúncios, o realismo é o passo antes de queimar a legenda.**
-Se rodar depois, o grão cai em cima do texto.
+**O realismo é o passo antes de queimar a legenda.** Se rodar depois, o grão
+cai em cima do texto.
 
 ## Como adicionar uma skill nova ao plugin
 

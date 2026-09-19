@@ -1,7 +1,7 @@
 ---
 name: realismo
 version: "1.0.0"
-description: Tira o aspecto de plástico de imagens e vídeos gerados por IA. Aplica contraste local, microtextura de pele, dessaturação leve, grão de filme e vinheta via ffmpeg, em arquivo solto ou pasta inteira, e gera o comparativo antes/depois com zoom no rosto para aprovação. Use quando o usuário pedir para deixar um vídeo ou imagem de IA mais real, menos plástico, com pele/textura melhor, ou ao finalizar peças da fábrica de anúncios UGC.
+description: Tira o aspecto de plástico de imagens e vídeos gerados por IA. Aplica contraste local, microtextura de pele, dessaturação leve, grão de filme e vinheta via ffmpeg, em arquivo solto ou pasta inteira, e gera o comparativo antes/depois com zoom no rosto para aprovação. Use quando o usuário pedir para deixar um vídeo ou imagem de IA mais real, menos plástico, com pele/textura melhor, ou ao finalizar peças de UGC e anúncios gerados por IA.
 argument-hint: "<arquivo-ou-pasta> [--nivel suave|medio|forte] [--comparar]"
 allowed-tools: Bash, Read
 user-invocable: true
@@ -72,8 +72,8 @@ para reproduzir ou auditar o tratamento depois.
 
 ## Escolher o nível
 
-O padrão é **`medio`**, decidido pelo Marcos em 19/09/2026 olhando o comparativo
-do material real da fábrica.
+O padrão é **`medio`**, definido em 19/09/2026 comparando antes e depois em
+material real: um retrato gerado por IA e um vídeo de cabeça falante.
 
 - **`suave`**: foto de produto, qualquer peça que vá receber texto por cima, e
   imagem que já saiu de um upscaler. O grão come a legibilidade de texto.
@@ -81,8 +81,8 @@ do material real da fábrica.
 - **`forte`**: só material muito chapado. Passa fácil do ponto: vigie nariz,
   bigode e sobrancelha, que endurecem primeiro e ganham cara de HDR.
 
-A vinheta está ligada em todos os níveis (decisão do Marcos). Se um dia for
-preciso tirar, remova `vignette=...` das cadeias em `scripts/realismo.py`.
+A vinheta está ligada em todos os níveis. Se precisar tirar, remova
+`vignette=...` das cadeias em `scripts/realismo.py`.
 
 ## O que cada etapa faz
 
@@ -98,21 +98,21 @@ preciso tirar, remova `vignette=...` das cadeias em `scripts/realismo.py`.
 O `smartblur` de chroma só entra na cadeia de imagem. Em vídeo ele custa caro e
 o ganho não aparece em 720p.
 
-## Onde entra na fábrica de anúncios
+## Onde entra no fluxo
 
-Este é o **último passo de imagem/vídeo, antes de queimar legenda**. Aplicar o
+É o **último passo de imagem e vídeo, antes de queimar legenda**. Aplicar o
 filtro depois da legenda coloca grão em cima do texto e fica feio.
 
-Ordem correta: persona → clipe-base → voz → lipsync → **realismo** → legenda.
+Num fluxo típico de vídeo com IA: gerar a imagem → gerar o clipe → gerar a voz →
+lipsync → **realismo** → legenda.
 
 Detalhe que vale dizer ao usuário: o ganho cresce com a resolução da fonte. Em
 720x1280 o rosto ocupa pouca área e o filtro tem pouca informação para realçar.
 Se a peça for importante, vale gerar em 1080p na origem.
 
 Para imagem existe um passo opcional que vale mais que o filtro: passar antes
-por um upscaler que regenera textura (o `upscale_image` do Higgsfield já está
-disponível na sessão do Marcos). A ordem é upscale e **depois** o filtro, nunca o
-contrário: o upscaler reconstrói detalhe que não existe, o filtro só realça o que
+por um upscaler que regenera textura. A ordem é upscale e **depois** o filtro,
+nunca o contrário: o upscaler reconstrói detalhe que não existe, o filtro só realça o que
 já está lá.
 
 ## Formatos
